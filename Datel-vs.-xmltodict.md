@@ -22,6 +22,8 @@
 
 
 
+
+
 -------
 xml:
 ```xml
@@ -29,15 +31,13 @@ b'<x />'
 ```
 datel (linearized solsource form):
 ```json
-[
-    {
-        "x": [
-            {
-                "text()": ""
-            }
-        ]
-    }
-]
+{
+    "x": [
+        {
+            "text()": ""
+        }
+    ]
+}
 ```
 xmltodict:
 ```json
@@ -52,15 +52,13 @@ b'<x>\n\n</x>'
 ```
 datel (linearized solsource form):
 ```json
-[
-    {
-        "x": [
-            {
-                "text()": "\n\n"
-            }
-        ]
-    }
-]
+{
+    "x": [
+        {
+            "text()": "\n\n"
+        }
+    ]
+}
 ```
 xmltodict:
 ```json
@@ -75,20 +73,18 @@ b'<x><f>field</f></x>'
 ```
 datel (linearized solsource form):
 ```json
-[
-    {
-        "x": [
-            {
-                "mix()": "<f>field</f>"
-            }
-        ],
-        "f": [
-            {
-                "text()": "field"
-            }
-        ]
-    }
-]
+{
+    "x": [
+        {
+            "mix()": "<f>field</f>"
+        }
+    ],
+    "f": [
+        {
+            "text()": "field"
+        }
+    ]
+}
 ```
 xmltodict:
 ```json
@@ -105,23 +101,21 @@ b'<x>\n <f>field</f>\n <f>field 2</f>\n</x>'
 ```
 datel (linearized solsource form):
 ```json
-[
-    {
-        "x": [
-            {
-                "mix()": "\n <f>field</f>\n <f>field 2</f>\n"
-            }
-        ],
-        "f": [
-            {
-                "text()": "field"
-            },
-            {
-                "text()": "field 2"
-            }
-        ]
-    }
-]
+{
+    "x": [
+        {
+            "mix()": "\n <f>field</f>\n <f>field 2</f>\n"
+        }
+    ],
+    "f": [
+        {
+            "text()": "field"
+        },
+        {
+            "text()": "field 2"
+        }
+    ]
+}
 ```
 xmltodict:
 ```json
@@ -141,25 +135,23 @@ b'<x n="1">\n <f>field</f>\n <f f="f">field 2</f>\n</x>'
 ```
 datel (linearized solsource form):
 ```json
-[
-    {
-        "x": [
-            {
-                "n": "1",
-                "mix()": "\n <f>field</f>\n <f f=\"f\">field 2</f>\n"
-            }
-        ],
-        "f": [
-            {
-                "text()": "field"
-            },
-            {
-                "f": "f",
-                "text()": "field 2"
-            }
-        ]
-    }
-]
+{
+    "x": [
+        {
+            "n": "1",
+            "mix()": "\n <f>field</f>\n <f f=\"f\">field 2</f>\n"
+        }
+    ],
+    "f": [
+        {
+            "text()": "field"
+        },
+        {
+            "f": "f",
+            "text()": "field 2"
+        }
+    ]
+}
 ```
 xmltodict:
 ```json
@@ -183,26 +175,24 @@ b'<x n="1">\n <f f="f">field</f>\n <f f="f">field 2</f>\n</x>'
 ```
 datel (linearized solsource form):
 ```json
-[
-    {
-        "x": [
-            {
-                "n": "1",
-                "mix()": "\n <f f=\"f\">field</f>\n <f f=\"f\">field 2</f>\n"
-            }
-        ],
-        "f": [
-            {
-                "f": "f",
-                "text()": "field"
-            },
-            {
-                "f": "f",
-                "text()": "field 2"
-            }
-        ]
-    }
-]
+{
+    "x": [
+        {
+            "n": "1",
+            "mix()": "\n <f f=\"f\">field</f>\n <f f=\"f\">field 2</f>\n"
+        }
+    ],
+    "f": [
+        {
+            "f": "f",
+            "text()": "field"
+        },
+        {
+            "f": "f",
+            "text()": "field 2"
+        }
+    ]
+}
 ```
 xmltodict:
 ```json
@@ -229,25 +219,23 @@ b'<x>\n <f>field</f>\n <g>field 2</g>\n</x>'
 ```
 datel (linearized solsource form):
 ```json
-[
-    {
-        "x": [
-            {
-                "mix()": "\n <f>field</f>\n <g>field 2</g>\n"
-            }
-        ],
-        "f": [
-            {
-                "text()": "field"
-            }
-        ],
-        "g": [
-            {
-                "text()": "field 2"
-            }
-        ]
-    }
-]
+{
+    "x": [
+        {
+            "mix()": "\n <f>field</f>\n <g>field 2</g>\n"
+        }
+    ],
+    "f": [
+        {
+            "text()": "field"
+        }
+    ],
+    "g": [
+        {
+            "text()": "field 2"
+        }
+    ]
+}
 ```
 xmltodict:
 ```json
@@ -257,5 +245,33 @@ xmltodict:
         "g": "field 2"
     }
 }
+````
+-------
+xml:
+```xml
+b'<x>\n <f>field</f>\n &lt;g&gt;field &lt;/g&gt;\n</x>'
 ```
-
+datel (linearized solsource form):
+```json
+{
+    "x": [
+        {
+            "mix()": "\n <f>field</f>\n &lt;g&gt;field &lt;/g&gt;\n"
+        }
+    ],
+    "f": [
+        {
+            "text()": "field"
+        }
+    ]
+}
+```
+xmltodict:
+```json
+{
+    "x": {
+        "f": "field",
+        "#text": "<g>field </g>"
+    }
+}
+```
